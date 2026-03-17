@@ -1,0 +1,88 @@
+﻿<Window x:Class="MoodTracker.CustomDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MoodTracker"
+        mc:Ignorable="d"
+        Title="Подтверждение" 
+        Height="200" Width="400"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        FontFamily="Comic Sans MS"
+        ShowInTaskbar="False">
+
+    <Border CornerRadius="20" Background="Transparent" Padding="10">
+        <Border.Effect>
+            <DropShadowEffect Color="Black" BlurRadius="25" ShadowDepth="0" Opacity="0.6"/>
+        </Border.Effect>
+
+        <Border CornerRadius="20" Background="#FFF8DC" BorderBrush="#888888" BorderThickness="1">
+            <Grid Margin="25">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock x:Name="MessageText" 
+                           Grid.Row="0"
+                           Text="Вы уверены?" 
+                           FontSize="18" FontWeight="Bold"
+                           Foreground="#222" 
+                           TextWrapping="Wrap"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"
+                           TextAlignment="Center"
+                           Margin="0,0,0,20"/>
+
+                <!-- Кнопка ЗАКРЫТЬ -->
+                <Button Width="30" Height="30" 
+                HorizontalAlignment="Right"
+                VerticalAlignment="Top"
+                Click="BtnClose_Click" Cursor="Hand">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border Background="#E57373" CornerRadius="15">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </ControlTemplate>
+                    </Button.Template>
+                    <TextBlock Text="✕" FontSize="16" FontWeight="Bold" Foreground="White"/>
+                </Button>
+
+                <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center">
+
+                    <!-- Кнопка "Да, удалить" с шаблоном для скругления -->
+                    <Button Width="120" Height="40" Margin="0,0,25,0"
+                            Click="BtnYes_Click" Cursor="Hand">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border Background="#E57373" CornerRadius="10">
+                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </ControlTemplate>
+                        </Button.Template>
+                        <TextBlock Text="Да, удалить" FontSize="16" FontWeight="Bold" Foreground="White"/>
+                    </Button>
+
+                    <!-- Кнопка "Нет" с шаблоном для скругления -->
+                    <Button Width="100" Height="40"
+                            Click="BtnNo_Click" Cursor="Hand">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border Background="#CCCCCC" CornerRadius="10">
+                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </ControlTemplate>
+                        </Button.Template>
+                        <TextBlock Text="Нет" FontSize="16" FontWeight="Bold" Foreground="#333"/>
+                    </Button>
+
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Border>
+    </Window>

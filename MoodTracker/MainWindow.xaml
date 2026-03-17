@@ -1,74 +1,330 @@
 ﻿<Window x:Class="MoodTracker.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:MoodTracker"
-        mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid Margin="20">
-        <Grid.RowDefinitions>
-       
-            <RowDefinition Height="Auto"/>
-     
-            <RowDefinition Height="Auto"/>
-      
-            <RowDefinition Height="*"/>
-        </Grid.RowDefinitions>
+        Title="Трекер Настроения" 
+        Height="500" Width="750"
+         Icon= "mymood.ico"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="CanResizeWithGrip"
+        FontFamily="Comic Sans MS">
 
-    
-        <TextBlock Grid.Row="0" Text="Как ваше настроение?" FontSize="24" FontWeight="Bold" Margin="0,0,0,15"/>
+    <!-- ГЛАВНЫЙ ФОН: Картинка на весь экран -->
+    <Grid>
+        <!-- Изображение фона. PackApplicationUri указывает, что картинка встроена в ресурсах -->
+        <Image Source="pack://application:,,,/background.jpg" Stretch="UniformToFill" Opacity="0.6"/>
 
-    
-        <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Center">
-             
-            <Button Content="😫" Tag="1" Background="#FF6B6B" Foreground="White" Width="60" Height="60" FontSize="24" Margin="5" Click="MoodButton_Click" RenderTransformOrigin="4.287,0.496"/>
-        
-            <Button Content="😕" Tag="2" Background="#FFA500" Foreground="White" Width="60" Height="60" FontSize="24" Margin="5" Click="MoodButton_Click"/>
-        
-            <Button Content="😐" Tag="3" Background="#FFD700" Foreground="Black" Width="60" Height="60" FontSize="24" Margin="5" Click="MoodButton_Click"/>
-         
-            <Button Content="🙂" Tag="4" Background="#90EE90" Foreground="Black" Width="60" Height="60" FontSize="24" Margin="5" Click="MoodButton_Click"/>
-           
-            <Button Content="🤩" Tag="5" Background="#32CD32" Foreground="White" Width="60" Height="60" FontSize="24" Margin="5" Click="MoodButton_Click"/>
-        </StackPanel>
+        <!-- Затемнение фона, чтобы текст читался лучше (черный полупрозрачный слой) -->
+        <Rectangle Fill="#20000000"/>
 
-      
-        <StackPanel Grid.Row="1" Margin="0,20,0,20">
-            <TextBlock Text="Комментарий (необязательно):" FontWeight="Bold"/>
-            <TextBox x:Name="CommentBox" Height="60" TextWrapping="Wrap" AcceptsReturn="True" Margin="0,5,0,0" VerticalScrollBarVisibility="Auto"/>
- 
-            <Button Content="Сохранить запись" Height="40" FontSize="16" Background="#4CAF50" Foreground="White" FontWeight="Bold" Margin="0,10,0,0" Click="SaveButton_Click"/>
-            <TextBlock x:Name="StatusMessage" Foreground="Green" Margin="0,5,0,0" Visibility="Collapsed"/>
-        </StackPanel>
+        <!-- ОСНОВНОЙ КОНТЕЙНЕР СО СТЕКЛЯННЫМ ЭФФЕКТОМ -->
+        <!-- Margin="30" отступы от краев окна -->
+        <Grid Margin="30">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
 
-     
-        <Border Grid.Row="2" BorderBrush="Gray" BorderThickness="1" CornerRadius="5">
-            <ScrollViewer VerticalScrollBarVisibility="Auto">
-           
-                <ItemsControl x:Name="HistoryList">
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate>
-                            <Border Margin="5" Padding="10" BorderThickness="0,0,0,1" BorderBrush="#EEE">
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="Auto"/>
-                                        <ColumnDefinition Width="*"/>
-                                    </Grid.ColumnDefinitions>
+            <!-- ЗАГОЛОВОК -->
+            <TextBlock Grid.Row="0" Text="Как настроение?" 
+                       Style="{StaticResource HeaderStyle}" 
+                       HorizontalAlignment="Center" Margin="0,0,0,20"/>
 
-                                  
-                                    <Ellipse Width="20" Height="20" Fill="{Binding ColorName}" Margin="0,0,10,0" VerticalAlignment="Top"/>
- 
-                                    <StackPanel Grid.Column="1">
-                                        <TextBlock Text="{Binding Timestamp, StringFormat='{}{0:dd.MM.yyyy HH:mm}'}" FontWeight="Bold" Foreground="#555"/>
-                                        <TextBlock Text="{Binding Comment}" TextWrapping="Wrap" Margin="0,2,0,0"/>
-                                    </StackPanel>
-                                </Grid>
-                            </Border>
-                        </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
-            </ScrollViewer>
-        </Border>
+            <!-- Кнопка СТАТИСТИКА -->
+            <Button Content="📊 Статистика" 
+        HorizontalAlignment="Right" 
+        VerticalAlignment="Top"
+        Width="140" Height="35"
+        FontSize="14" FontWeight="Bold"
+        Background="#4CAF50" Foreground="White"
+        BorderThickness="0"
+        Cursor="Hand"
+        Click="BtnStatistics_Click"
+        Margin="0, 65 ,30 ,0">
+                <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="#4CAF50" CornerRadius="10">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Opacity" Value="0.9"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Button.Template>
+            </Button>
+
+            <!-- Кнопка ТРЕКЕР СНА -->
+            <Button HorizontalAlignment="Right" 
+        VerticalAlignment="Top"
+        Width="140" Height="35"
+        FontSize="14" FontWeight="Bold"
+        Background="#673AB7" Foreground="White"
+        BorderThickness="0"
+        Cursor="Hand"
+        Click="BtnSleepTracker_Click"
+        Margin="0,110,30,0">
+                <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="#2196F3" CornerRadius="10">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Opacity" Value="0.9"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Button.Template>
+                <TextBlock Text="🌙 Трекер Сна" FontSize="14" FontWeight="Bold" Foreground="White"/>
+            </Button>
+            
+
+            <!-- Кнопка СОН --><!--
+            <Button 
+        HorizontalAlignment="Right" 
+        VerticalAlignment="Top"
+        Width="100" Height="35"
+        FontSize="14" FontWeight="Bold"
+        Background="#2196F3" Foreground="White"
+        BorderThickness="0"
+        Cursor="Hand"
+        Click="BtnSleep_Click"
+        Margin="0, 110, 0, 0">
+                <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="#2196F3" CornerRadius="10">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Opacity" Value="0.9"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Button.Template>
+                <TextBlock Text="🌙 Сон" FontSize="14" FontWeight="Bold" Foreground="White"/>
+            </Button>-->
+
+            <!-- ПАНЕЛЬ С КНОПКАМИ (Стеклянная подложка) -->
+            <Border Grid.Row="0" Background="#80FFFFFF" CornerRadius="15" Padding="15" 
+        HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,60,0,0">
+                <StackPanel x:Name="MoodButtonsPanel" Orientation="Horizontal">
+
+                    <!-- Кнопка 1 -->
+                    <Button Tag="1" Background="Transparent" BorderThickness="0" Width="50" Height="50" Margin="5" Click="MoodButton_Click" RenderTransformOrigin="0.5,0.5">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border Background="#FF6B6B" CornerRadius="25" Width="50" Height="50">
+                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Opacity" Value="0.9"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Button.Template>
+                        <TextBlock Text="😫" FontSize="24" Foreground="White"/>
+                    </Button>
+
+                    <!-- Кнопка 2 -->
+                    <Button Tag="2" Background="Transparent" BorderThickness="0" Width="50" Height="50" Margin="5" Click="MoodButton_Click" RenderTransformOrigin="0.5,0.5">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border Background="#FFA500" CornerRadius="25" Width="50" Height="50">
+                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Opacity" Value="0.8"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Button.Template>
+                        <TextBlock Text="😕" FontSize="24" Foreground="White"/>
+                    </Button>
+
+                    <!-- Кнопка 3 -->
+                    <Button Tag="3" Background="Transparent" BorderThickness="0" Width="50" Height="50" Margin="5" Click="MoodButton_Click" RenderTransformOrigin="0.5,0.5">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border Background="#FFD700" CornerRadius="25" Width="50" Height="50">
+                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Opacity" Value="0.8"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Button.Template>
+                        <TextBlock Text="😐" FontSize="24" Foreground="Black"/>
+                    </Button>
+
+                    <!-- Кнопка 4 -->
+                    <Button Tag="4" Background="Transparent" BorderThickness="0" Width="50" Height="50" Margin="5" Click="MoodButton_Click" RenderTransformOrigin="0.5,0.5">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border Background="#90EE90" CornerRadius="25" Width="50" Height="50">
+                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Opacity" Value="0.8"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Button.Template>
+                        <TextBlock Text="🙂" FontSize="24" Foreground="Black"/>
+                    </Button>
+
+                    <!-- Кнопка 5 -->
+                    <Button Tag="5" Background="Transparent" BorderThickness="0" Width="50" Height="50" Margin="5" Click="MoodButton_Click" RenderTransformOrigin="0.5,0.5">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border Background="#32CD32" CornerRadius="25" Width="50" Height="50">
+                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Opacity" Value="0.8"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Button.Template>
+                        <TextBlock Text="🤩" FontSize="24" Foreground="White"/>
+                    </Button>
+
+                </StackPanel>
+            </Border>
+
+            <!-- ПОЛЕ ДЛЯ КОММЕНТАРИЯ (Стеклянная подложка) -->
+            <Border Grid.Row="1" Background="#60FFFFFF" CornerRadius="15" Padding="15" Margin="0,20,0,20" >
+                <StackPanel>
+                    <TextBlock Text="Комментарий:" FontWeight="Bold" Foreground="#333" Margin="0,0,0,5" FontSize="12"/>
+
+
+                    <TextBox x:Name="CommentBox" Height="80" TextWrapping="Wrap" AcceptsReturn="True" 
+                             Background="#80FFFFFF" BorderBrush="#AAA" BorderThickness="1"
+                             FontSize="16" Padding="5" />
+
+                    <Button Content="Сохранить запись" Height="45" FontSize="18" FontWeight="Bold" 
+                            Background="#4CAF50" Foreground="White" BorderThickness="0" 
+                            Margin="0,15,0,0" Click="SaveButton_Click" />
+
+                    <TextBlock x:Name="StatusMessage" Foreground="#2E7D32" FontWeight="Bold" 
+                               Margin="0,10,0,0" HorizontalAlignment="Center" 
+                               MinHeight="25" VerticalAlignment="Center"/>
+                </StackPanel>
+            </Border>
+
+            <!-- СПИСОК ИСТОРИИ (Стеклянная подложка) -->
+            <Border Grid.Row="2" Background="#50FFFFFF" CornerRadius="15" Padding="10">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <ItemsControl x:Name="HistoryList">
+                        <ItemsControl.Resources>
+
+                            <!-- ШАБЛОН ДЛЯ ЗАГОЛОВКА ДНЯ   -->
+                            <DataTemplate DataType="{x:Type local:DayHeader}">
+                                <TextBlock Text="{Binding Text}" 
+                                    FontWeight="Bold" 
+                                    FontSize="20" 
+                                    Foreground="#FFFFFF" 
+                                        Margin="0,15,0,10">
+                            <!-- Добавим немного тени тексту, чтобы он читался на фоне картинки -->
+                                    <TextBlock.Effect>
+                                        <DropShadowEffect Color="Black" BlurRadius="8" ShadowDepth="1" Opacity="0.7"/>
+                                    </TextBlock.Effect>
+                                </TextBlock>
+                            </DataTemplate>
+
+                            <!-- Шаблон для ОБЫЧНОЙ ЗАПИСИ -->
+                            <DataTemplate DataType="{x:Type local:MoodEntry}">
+                                <Border Margin="5" Padding="10" Background="#E0FFFFFF" CornerRadius="10">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+
+
+                                        <Ellipse Width="20" Height="20" Fill="{Binding ColorName}" 
+                                                 Margin="0,0,10,0" VerticalAlignment="Center"
+                                                 Stroke="White" StrokeThickness="2"/>
+
+                                        <StackPanel Grid.Column="1">
+                                            <TextBlock Text="{Binding Timestamp, StringFormat='{}{0:HH:mm}'}" 
+                                                       FontWeight="Bold" Foreground="#444" FontSize="16"/>
+                                            <TextBlock Text="{Binding Comment}" TextWrapping="Wrap" 
+                                                       Foreground="#222" Margin="0,2,0,0" FontSize="16"/>
+                                        </StackPanel>
+
+                                        <Button Grid.Column="2" 
+                                         Content="✎" 
+                                         Width="24" Height="24" 
+                                         FontSize="16" FontWeight="Bold"
+                                         Foreground="#888" 
+                                         Background="Transparent" 
+                                         BorderThickness="0"
+                                         Cursor="Hand"
+                                         ToolTip="Редактировать запись"
+                                         Click="EditButton_Click"
+                                         VerticalAlignment="Center"
+                                         HorizontalAlignment="Center"
+                                        Margin="0,0,5,0">
+                                            <Button.Style>
+                                                <Style TargetType="Button">
+                                                    <Setter Property="Opacity" Value="0.5"/>
+                                                    <Style.Triggers>
+                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                            <Setter Property="Opacity" Value="1.0"/>
+                                                            <Setter Property="Foreground" Value="#4CAF50"/>
+                                                        </Trigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Button.Style>
+                                        </Button>
+
+                                        <Button Grid.Column="3" 
+                                             Content="✕" 
+                                             Width="24" Height="24" 
+                                             FontSize="16" FontWeight="Bold"
+                                             Foreground="#888" 
+                                             Background="Transparent" 
+                                             BorderThickness="0"
+                                             Cursor="Hand"
+                                             ToolTip="Удалить запись"
+                                             Click="DeleteButton_Click"
+                                             VerticalAlignment="Center"
+                                             HorizontalAlignment="Center">
+                                            <Button.Style>
+                                                <Style TargetType="Button">
+                                                    <Setter Property="Opacity" Value="0.5"/>
+                                                    <!-- Почти невидима в покое -->
+                                                    <Style.Triggers>
+                                                        <!-- При наведении становится видимой и темнее -->
+                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                            <Setter Property="Opacity" Value="1.0"/>
+                                                            <Setter Property="Foreground" Value="#D32F2F" />
+
+                                                        </Trigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Button.Style>
+                                        </Button>
+
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.Resources>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Border>
+        </Grid>
     </Grid>
 </Window>
